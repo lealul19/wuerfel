@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cezar</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: grey;
+        }
+        .container {
+            text-align: center;
+            background-color: lightblue;
+            padding: 20px;
+            border-radius: 10px;
+            
+        }
+        input[type="text"] {
+            margin: 10px ;
+            padding: 10px;
+            border: 2px pink;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: gray;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: pink;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <input type="text" id="inputText" placeholder="Text eingeben"><br>
+        <button onclick="encryptText()">Encrypt</button><br>
+        <input type="text" id="encryptedText" placeholder="Encrypted text"><br>
+        <button onclick="decryptText()">Decrypt</button><br>
+        <input type="text" id="decryptedText" placeholder="Decrypted text">
+    </div>
+
+    <script>
+        function encryptText() {  
+            let text = document.getElementById("inputText").value; 
+            let encrypted = ""; 
+
+            for (let i = 0; i < text.length; i++) { 
+                encrypted += String.fromCharCode(text.charCodeAt(i) + 1); 
+            }
+
+            document.getElementById("encryptedText").value = encrypted; 
+        }
+
+        function decryptText() {
+            let encryptedText = document.getElementById("encryptedText").value; 
+            let decrypted = ""; 
+
+            for (let i = 0; i < encryptedText.length; i++) { 
+                decrypted += String.fromCharCode(encryptedText.charCodeAt(i) - 1); 
+            }
+
+            document.getElementById("decryptedText").value = decrypted; 
+        }
+    </script>
+</body>
+</html>

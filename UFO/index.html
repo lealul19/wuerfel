@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ufo</title>
+	<style type="text/css">
+		img{
+			width: 50px;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+		}
+		body{
+			min-height: 100vh;
+			overflow: hidden;
+			background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 22%, rgba(0,212,255,1) 100%);
+		}
+	</style>
+</head>
+<body>
+	<img src="ufo.svg" alt="Ufo">
+
+</body>
+</html>
+
+<script type="text/javascript">
+	let myUfo= document.querySelector("img");
+
+	let xPos = document.body.clientWidth / 2;
+	let yPos = document.body.clientHeight / 2;
+
+	myUfo.style.left = xPos + "px";
+	myUfo.style.top = yPos + "px";
+
+	function checkBorder(){
+		if (xPos < 0 || xPos > document.body.clientWidth  - 50) {
+			myUfo.src = "explosion.svg";
+			document.body.removeEventListener("keydown", move);
+		}
+		if (yPos < 15 || yPos > (document.body.clientHeight  - 50)) {
+			myUfo.src = "explosion.svg";
+			document.body.removeEventListener("keydown", move);
+		}
+
+	}
+
+	function move(event){
+		checkBorder();
+
+		if(event.key == 'ArrowUp'){
+			yPos = yPos - 10;
+		}
+		if(event.key == 'ArrowDown'){
+			yPos = yPos + 10;
+		}
+		if (event.key == 'ArrowLeft'){
+			xPos = xPos - 10;
+		}
+	
+		if (event.key == 'ArrowRight'){
+			xPos = xPos + 10;
+		}
+
+		if (event.key == 's') {
+			size = size + 10;
+		}
+		if (event.key == 'b') {
+			size = size - 10;
+		}
+
+		myUfo.style.left = xPos + "px";
+		myUfo.style.top = yPos + "px";
+		myUfo.style.width = size + "px";
+
+	}
+
+	document.body.addEventListener("keydown",move);
+
+</script>
+
+
+
+
+

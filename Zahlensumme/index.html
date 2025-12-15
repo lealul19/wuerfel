@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Zahlsumme</title>
+</head>
+<body>
+
+</body>
+</html>
+
+<script type="text/javascript">
+	let x = parseInt(window.prompt("Bitte eine Zahl eingeben"));
+	console.log(x);
+
+	let sum = 0;
+
+	for (let i=0; i <= x; i++){
+		if (i % 2 === 0) {
+			sum = sum + i; // sum += i;
+			myArray.push(i);
+		}
+	}
+
+	let p = document.createElement('p');
+	p.innerHTML = "Die Summe ist: " + sum;
+	document.body.append(p);
+</script>

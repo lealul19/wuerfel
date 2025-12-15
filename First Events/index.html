@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>First Events</title>
+</head>
+<body>
+	<h1>Wir lernen Elements</h1>
+	<input type="text" name="">
+
+	<button id="myButton">
+		Klicke hier
+	</button>
+
+	<select>
+		<option>A</option>
+		<option>B</option>
+		<option>C</option>
+		<select>
+	</select>
+
+</body>
+</html>
+
+<script>
+	let button = document.getElementById('myButton');
+
+	function react(){
+		let myTitle = document.querySelector("h1");
+		let myInput = document.querySelector("input");
+		myTitle.innerHTML = myInput.value;
+		document.body.style.background = myInput.value;
+		let mySelect = document.querySelector("select");
+
+		console.log(mySelect.value)
+
+	}
+	button.addEventListener("click", react);
+</script>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Liste</title>
+    <style>
+        body {
+            background-color: lightblue;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: darkgray;
+        }
+        select, input, button {
+            width: 33%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+        }
+        button {
+            background-color: green;
+            color: white;
+            
+        }
+        button:Hinzufügen {
+            background-color: darkgreen;
+        }
+        .todo-list {
+            margin-top: 20px;
+            height: 200px;
+            overflow: auto;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: lightgray;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: white;
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .delete {
+            color: red;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do Liste</h1>
+        <div style="display: flex; justify-content: space-between;">
+            <select id="categorySelect">
+                <option value="Arbeit">Arbeit</option>
+                <option value="Privat">Privat</option>
+                
+            </select>
+            <input type="text" id="taskInput" placeholder="Neue Aufgabe...">
+            <button id="addTaskBtn">Hinzufügen</button>
+        </div>
+        <div class="todo-list">
+            <ul id="taskList"></ul>
+        </div>
+    </div>
+
+    <script>
+         var addTaskBtn = document.getElementById('addTaskBtn');
+    var taskInput = document.getElementById('taskInput');
+    var categorySelect = document.getElementById('categorySelect');
+    var taskList = document.getElementById('taskList');
+
+    addTaskBtn.addEventListener('click', function() {
+        var taskText = taskInput.value;
+        var category = categorySelect.value;
+        if (taskText !== '') {
+            var li = document.createElement('li');
+            li.innerHTML = category + ': ' + taskText + ' <span class="delete">X</span>';
+            taskList.appendChild(li);
+            taskInput.value = '';
+        }
+    });
+
+    taskList.addEventListener('click', function(e) {
+        if (e.target.classList.contains('delete')) {
+            var li = e.target.parentElement;
+            taskList.removeChild(li);
+        }
+    });
+    </script>
+</body>
+</html>
+

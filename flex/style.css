@@ -1,0 +1,58 @@
+*{
+	margin: 0;
+	padding: 0;
+}
+
+.navbar{
+ 
+   height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-radius: 4px;
+
+}
+
+ul{
+
+    position: inline-block;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+ 
+}
+ul li {
+
+    color: black;
+    font-weight: bold;
+    padding-right: 30px;
+    transition: 0.8 ease-in;
+    list-style: none;
+}
+
+div.box{
+
+	border-radius: 20px;
+	background-color: lightgray;
+	width: 270px;
+	height: 30px;
+	margin-left: 10px;
+}
+
+div.lbox{
+		border-radius: 14px;
+background: rgb(2,0,36);
+background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(121,73,9,1) 35%, rgba(0,212,255,1) 100%);	width: 240px;
+	height: 30px;
+	color: white;
+	text-align: center;
+	font-weight: bolder;
+	padding: 2px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+ 
+}
+
+

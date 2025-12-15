@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Länderinfo</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            background-color: darkgray;
+        }
+        input {
+            padding: 10px;
+            width: 400px;
+            margin-bottom: 10px;
+            background-color: beige;
+        }
+        button {
+            padding: 10px;
+            width: 200px;
+            background-color: beige;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: helles darkgray;
+        }
+        #info {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+<div>
+    <h2>Länderinformationen</h2>
+    <input type="text" id="landEingabe" placeholder="Land eingeben, z.B. Albania">
+    <button onclick="sucheLand()">Suche</button>
+    <div id="info"></div>
+</div>
+
+<script>
+    async function sucheLand() {  //// Krijon një funksion asinkron që quhet "sucheLand"
+        const land = document.getElementById("landEingabe").value; //// Merr vlerën e vendit nga inputi
+        const infoBereich = document.getElementById("info");// Merr elementin ku do të shfaqen informacionet
+
+
+        if (!land) { // Kontrollon nëse nuk është dhënë asnjë vend
+            infoBereich.innerHTML = "Bitte gib ein Land an"; // Shfaq një mesazh për përdoruesin
+            return; // Del nga funksioni
+        }
+        try { // Fillon një bllok "try" për të kapur gabimet
+
+            const antwort = await fetch(`https://restcountries.com/v3.1/name/${land}`); // Bën një kërkesë për të marrë informacionin për vendin
+            if (!antwort.ok) throw new Error("Land nicht gefunden."); // Kontrollon nëse kërkesa ishte e suksesshme
+
+            const daten = await antwort.json(); // Kthen përgjigjen në formatin JSON
+            const landInfo = daten[0]; // Merr informacionin për vendin e parë nga lista
+
+        infoBereich.innerHTML =`
+         Hauptstadt: ${landInfo.capital ? landInfo.capital[0] : 'Keine'} <br>
+                <img src="${landInfo.flags.svg}" style="width: 100px;">
+            `;
+
+        } catch (error) {
+            infoBereich.innerHTML = error.message;
+        }
+    }
+
+   
+    //Tregon kryeqytetin ose 'Asnjë', nëse nuk ka kryeqytet të disponueshëm.
+    //Formaton numrin e popullsisë dhe e tregon atë.
+    //Tregon flamurin e vendit si një imazh, me gjerësinë e vendosur në 100 piksel.
+
+</script>
+
+</body>
+</html>
+
+ 
